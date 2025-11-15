@@ -34,3 +34,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## ToDo App (local)
+
+This project now includes a simple client-side ToDo app rendered on the home page.
+
+- Features: add, complete, delete tasks; persists in `localStorage`.
+- Open the app at `http://localhost:3000` after running the dev server.
+
+Run locally:
+
+```powershell
+npm install
+npm run dev
+```

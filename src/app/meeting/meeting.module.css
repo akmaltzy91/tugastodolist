@@ -1,0 +1,343 @@
+.container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.6),
+    rgba(12, 24, 48, 0.5)
+  );
+  color: #fff;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  color: #fff;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.addButton {
+  background: #06b6d4;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.addButton:hover {
+  background: #0891b2;
+  transform: translateY(-1px);
+}
+
+.meetingList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.meetingCard {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.6),
+    rgba(12, 24, 48, 0.5)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 36px rgba(6, 4, 20, 0.55);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.meetingCard:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 30, 50, 0.7),
+    rgba(15, 28, 48, 0.6)
+  );
+}
+
+.meetingInfo {
+  flex: 1;
+}
+
+.meetingTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.meetingTime {
+  color: #d1d5db;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.meetingDate {
+  color: #10b981;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.participants {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.editButton,
+.deleteButton {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: #9ca3af;
+  transition: color 0.2s;
+}
+
+.editButton:hover {
+  color: #60a5fa;
+}
+
+.deleteButton:hover {
+  color: #ef4444;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.95);
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.95),
+    rgba(12, 24, 48, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  height: auto;
+  max-height: 85vh;
+  z-index: 1000;
+  box-shadow: 0 10px 36px rgba(6, 4, 20, 0.75);
+  color: #fff;
+  animation: modalEnter 0.3s cubic-bezier(0.21, 1.11, 0.81, 0.99) forwards;
+}
+
+@keyframes modalEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 999;
+  animation: overlayEnter 0.3s ease forwards;
+  backdrop-filter: blur(0px);
+}
+
+@keyframes overlayEnter {
+  from {
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+  }
+  to {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  max-height: calc(85vh - 10rem);
+  overflow-y: auto;
+  align-items: start;
+}
+
+.form::-webkit-scrollbar {
+  width: 8px;
+}
+
+.form::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+}
+
+.form::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.form::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  position: relative;
+}
+
+.formGroup.fullWidth {
+  grid-column: span 2;
+}
+
+.label {
+  color: #d1d5db;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.input {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 8, 36, 0.18),
+    rgba(22, 8, 44, 0.12)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.75rem;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: rgba(6, 182, 212, 0.5);
+  background: linear-gradient(
+    90deg,
+    rgba(20, 10, 40, 0.25),
+    rgba(24, 10, 48, 0.2)
+  );
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+.input:hover {
+  border-color: rgba(6, 182, 212, 0.3);
+  background: linear-gradient(
+    90deg,
+    rgba(19, 9, 38, 0.22),
+    rgba(23, 9, 46, 0.16)
+  );
+}
+
+.modalButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  grid-column: span 2;
+}
+
+.cancelButton {
+  background: #404040;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cancelButton:hover {
+  background: #4a4a4a;
+}
+
+.saveButton {
+  background: #06b6d4;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.saveButton:hover {
+  background: #0891b2;
+  transform: translateY(-1px);
+}
+
+.deleteConfirmButton {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.deleteConfirmButton:hover {
+  background: #b91c1c;
+}
+
+.deleteConfirmation {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.deleteConfirmation p {
+  margin: 0.5rem 0;
+  color: #d1d5db;
+}
+
+.deleteConfirmation .meetingTitle {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1rem 0;
+}
+
+.deleteConfirmation .meetingInfo {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}

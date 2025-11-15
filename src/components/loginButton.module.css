@@ -1,0 +1,50 @@
+.container {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.topRightButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 182, 212, 0.2),
+    rgba(8, 145, 178, 0.15)
+  );
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.topRightButton:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 182, 212, 0.3),
+    rgba(8, 145, 178, 0.25)
+  );
+  transform: translateY(-1px);
+}
+
+.topRightButton[data-logout="true"] {
+  background: linear-gradient(
+    90deg,
+    rgba(239, 68, 68, 0.2),
+    rgba(220, 38, 38, 0.15)
+  );
+}
+
+.topRightButton[data-logout="true"]:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(239, 68, 68, 0.3),
+    rgba(220, 38, 38, 0.25)
+  );
+}

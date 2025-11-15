@@ -1,4 +1,63 @@
+/* Import Poppins from Google Fonts - must come before other rules */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+}
+
+/* Remove default focus outlines */
+:focus {
+  outline: none;
+}
+
+/* Add custom focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Remove outline for clicked elements */
+:active {
+  outline: none;
+}
+
+/* Remove default button styles */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Remove default input styles */
+input,
+textarea,
+select {
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Remove default list styles */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Remove default link styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
 :root {
   --background: #ffffff;
@@ -8,7 +67,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  /* Use Poppins as the primary sans font */
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -19,8 +80,148 @@
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  /* modern gradient background with blue-teal */
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1e3a5f 25%,
+    #164e63 50%,
+    #0d3b66 75%,
+    #0f172a 100%
+  );
+  color: #e0f2fe;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  /* Prevent white space on edges during transitions */
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ensure app root stretches full height */
+#__next,
+app,
+main {
+  min-height: 100vh;
+}
+
+/* Page transition animations */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Apply animation to content wrapper */
+.content-wrapper {
+  animation: fadeSlideIn 0.3s ease-out;
+  will-change: transform, opacity;
+}
+
+/* when sidebar is present, push content to the right on wide screens */
+.with-sidebar .content-wrapper {
+  margin-left: 0; /* by default keep centered (sidebar closed) */
+  transition: all 0.3s ease-out;
+}
+
+/* when sidebar toggled open on body, push content slightly to the right */
+body.sidebar-open .content-wrapper {
+  margin-left: 140px;
+}
+
+/* Smooth transition for all interactive elements */
+button,
+a,
+.meetingCard,
+.modal {
+  transition: all 0.2s ease-out;
+  /* Remove tap highlight on mobile */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove outline for better visual on focus */
+button:focus,
+input:focus,
+a:focus,
+[role="button"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Accessibility: Add visible focus indicators for keyboard navigation */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Remove default select styling */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Remove scrollbar visibility but keep functionality */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@media (max-width: 768px) {
+  .with-sidebar .content-wrapper {
+    margin-left: 0;
+  }
+  body.sidebar-open .content-wrapper {
+    margin-left: 0;
+  }
 }

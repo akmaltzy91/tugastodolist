@@ -1,0 +1,102 @@
+:root {
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --muted: rgba(230, 230, 238, 0.8);
+  --accent: #06b6d4; /* cyan-teal */
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+.topRightButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  color: #111827;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.4);
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 28px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.title {
+  margin: 0 0 6px 0;
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 0 0 18px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  outline: none;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+  border-color: var(--accent);
+}
+
+.actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submit {
+  background: linear-gradient(90deg, #06b6d4, #0891b2);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .topRightButton {
+    top: 12px;
+    right: 12px;
+    padding: 6px 10px;
+  }
+  .card {
+    padding: 18px;
+  }
+}
